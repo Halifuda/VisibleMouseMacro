@@ -302,6 +302,7 @@
                             <TextBox Width="64" Margin="8,0,0,0" Text="{Binding RepeatCount, UpdateSourceTrigger=PropertyChanged}" />
                             <Button Content="Repeat Selected" Width="160" Command="{Binding RepeatSelectedEventCommand}" />
                             <Button Content="Apply Changes" Width="145" Command="{Binding ApplyEditingChangesCommand}" />
+                            <Button Content="Export To File" Width="145" Command="{Binding ExportSelectedMacroCommand}" />
                             <Border Margin="6,0,0,0" Padding="14,8" Background="{DynamicResource SuccessBg}" BorderBrush="{DynamicResource SuccessBorder}" BorderThickness="1" CornerRadius="10">
                                 <TextBlock Text="{Binding IsEditorMode, StringFormat=Editor: {0}}" FontWeight="SemiBold" />
                             </Border>
@@ -431,6 +432,8 @@
         </Border>
     </Grid>
 </Window>
+
+
 
 
 
