@@ -33,7 +33,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
     private bool _showAnimation = true;
     private bool _isPlaying;
 
-    private int _repeatCount = 2;
+    private int _repeatCount = 1;
 
     private CancellationTokenSource? _playbackCts;
     private Guid? _playingMacroId;
@@ -257,7 +257,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         get => _repeatCount;
         set
         {
-            var sanitized = value < 2 ? 2 : value;
+            var sanitized = value < 1 ? 1 : value;
             if (_repeatCount == sanitized)
             {
                 return;
@@ -958,6 +958,7 @@ public sealed class MainViewModel : ViewModelBase, IDisposable
         }
     }
 }
+
 
 
 
