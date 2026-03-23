@@ -1,0 +1,445 @@
+﻿<Window x:Class="VisibleMouseMacro.App.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Visible Mouse Macro"
+        Height="920"
+        Width="1480"
+        MinHeight="760"
+        MinWidth="1180"
+        FontFamily="Segoe UI Variable Text"
+        FontSize="16.5"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+    <Window.Resources>
+        <SolidColorBrush x:Key="WindowBg" Color="#0B1324" />
+        <SolidColorBrush x:Key="PrimaryText" Color="#E8EEF9" />
+        <SolidColorBrush x:Key="MutedText" Color="#A8B6D3" />
+
+        <SolidColorBrush x:Key="PanelBg" Color="#15223D" />
+        <SolidColorBrush x:Key="PanelBorder" Color="#2A3B63" />
+        <SolidColorBrush x:Key="TopBannerBg" Color="#172949" />
+        <SolidColorBrush x:Key="TopBannerBorder" Color="#2F4A78" />
+        <SolidColorBrush x:Key="StatusBg" Color="#15294A" />
+        <SolidColorBrush x:Key="StatusBorder" Color="#2F4A78" />
+
+        <SolidColorBrush x:Key="TabBg" Color="#1A2B4A" />
+        <SolidColorBrush x:Key="TabHoverBg" Color="#20365C" />
+        <SolidColorBrush x:Key="TabSelectedBg" Color="#223B67" />
+        <SolidColorBrush x:Key="TabBorder" Color="#2E4674" />
+        <SolidColorBrush x:Key="TabSelectedBorder" Color="#3F6AAF" />
+
+        <SolidColorBrush x:Key="ButtonBg" Color="#2B5CAB" />
+        <SolidColorBrush x:Key="ButtonHoverBg" Color="#356CC6" />
+        <SolidColorBrush x:Key="ButtonPressedBg" Color="#244B8B" />
+        <SolidColorBrush x:Key="ButtonBorder" Color="#4F7FC9" />
+
+        <SolidColorBrush x:Key="InputBg" Color="#101C33" />
+        <SolidColorBrush x:Key="InputBorder" Color="#345484" />
+
+        <SolidColorBrush x:Key="GridBg" Color="#101B31" />
+        <SolidColorBrush x:Key="GridRowBg" Color="#111D34" />
+        <SolidColorBrush x:Key="GridAltRowBg" Color="#0F1A2E" />
+        <SolidColorBrush x:Key="GridHeaderBg" Color="#1C3157" />
+
+        <SolidColorBrush x:Key="SuccessBg" Color="#153B33" />
+        <SolidColorBrush x:Key="SuccessBorder" Color="#2FA47A" />
+        <SolidColorBrush x:Key="WarnBg" Color="#4A2D11" />
+        <SolidColorBrush x:Key="WarnBorder" Color="#E89542" />
+        <SolidColorBrush x:Key="WarnText" Color="#FFD7AD" />        <Style TargetType="TabControl">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabControl">
+                        <Grid KeyboardNavigation.TabNavigation="Local" ClipToBounds="False">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <UniformGrid Grid.Row="0"
+                                         Columns="3"
+                                         IsItemsHost="True"
+                                         Background="Transparent"
+                                         Margin="0,0,0,16"
+                                         ClipToBounds="False" />
+                            <ContentPresenter Grid.Row="1"
+                                              ContentSource="SelectedContent"
+                                              Margin="0"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TabItem">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,11" />
+            <Setter Property="Margin" Value="4,0,4,0" />
+            <Setter Property="Background" Value="{DynamicResource TabBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource TabBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="MinHeight" Value="52" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TabItem">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="12"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TabSelectedBg}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource TabSelectedBorder}" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource TabHoverBg}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="Margin" Value="4,0,4,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Background" Value="{DynamicResource ButtonBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="2" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource ButtonHoverBg}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Background" Value="{DynamicResource ButtonPressedBg}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="Background" Value="{DynamicResource InputBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="8,5" />
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="Background" Value="{DynamicResource InputBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="6,4" />
+        </Style>
+
+        <Style TargetType="ComboBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="Background" Value="{DynamicResource InputBg}" />
+            <Style.Triggers>
+                <Trigger Property="IsHighlighted" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TabHoverBg}" />
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TabSelectedBg}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="CheckBox">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+        </Style>
+
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="{DynamicResource GridBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="RowBackground" Value="{DynamicResource GridRowBg}" />
+            <Setter Property="AlternatingRowBackground" Value="{DynamicResource GridAltRowBg}" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="ColumnHeaderStyle">
+                <Setter.Value>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="{DynamicResource GridHeaderBg}" />
+                        <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+                        <Setter Property="FontWeight" Value="SemiBold" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource PanelBorder}" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="{DynamicResource GridBg}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryText}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PanelBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="8,6" />
+            <Setter Property="Margin" Value="2" />
+            <Setter Property="Background" Value="Transparent" />
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TabSelectedBg}" />
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource TabHoverBg}" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18" Background="{DynamicResource WindowBg}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Background="{DynamicResource TopBannerBg}" CornerRadius="12" BorderBrush="{DynamicResource TopBannerBorder}" BorderThickness="1" Padding="14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock FontSize="42" FontWeight="Bold" Foreground="{DynamicResource PrimaryText}" Text="Visible Mouse Macro" />
+                    <TextBlock Margin="0,2,0,0" Foreground="{DynamicResource MutedText}" Text="Record, edit, and trigger mouse macros with visual targets." />
+                </StackPanel>
+                <Border Grid.Column="1" Margin="10,0,0,0" Padding="10,6" CornerRadius="16" Background="{DynamicResource SuccessBg}" BorderBrush="{DynamicResource SuccessBorder}" BorderThickness="1">
+                    <TextBlock Foreground="{DynamicResource PrimaryText}" Text="Esc = Emergency Stop" FontWeight="SemiBold" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="0,18,0,16">
+            <TabItem Header="Record">
+                <Border Margin="0" Padding="16" Background="{DynamicResource PanelBg}" CornerRadius="12" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <WrapPanel Margin="0,0,0,16">
+                            <Button Content="Start Recording" Width="170" Command="{Binding StartRecordingCommand}" />
+                            <Button Content="Stop &amp; Keep" Width="150" Command="{Binding StopAndKeepCommand}" />
+                            <Button Content="Stop &amp; Discard" Width="170" Command="{Binding StopAndDiscardCommand}" />
+                            <Button Content="Save Last Macro" Width="170" Command="{Binding SaveLastMacroCommand}" />
+                            <Border Margin="6,0,0,0" Padding="14,8" Background="{DynamicResource TabSelectedBg}" BorderBrush="{DynamicResource TabSelectedBorder}" BorderThickness="1" CornerRadius="10">
+                                <TextBlock Text="{Binding IsRecording, StringFormat=Recording: {0}}" FontWeight="SemiBold" />
+                            </Border>
+                        </WrapPanel>
+
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding CurrentRecordedEvents}"
+                                  AutoGenerateColumns="False"
+                                  IsReadOnly="True"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="#" Binding="{Binding Order}" Width="90" />
+                                <DataGridTextColumn Header="X" Binding="{Binding X}" Width="160" />
+                                <DataGridTextColumn Header="Y" Binding="{Binding Y}" Width="160" />
+                                <DataGridTextColumn Header="Delay After (ms)" Binding="{Binding DelayAfterMs}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="Editor">
+                <Border Margin="0" Padding="16" Background="{DynamicResource PanelBg}" CornerRadius="12" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+
+                        <WrapPanel Margin="0,0,0,16">
+                            <Button Content="Enter Editor" Width="140" Command="{Binding EnterEditorModeCommand}" />
+                            <Button Content="Exit Editor" Width="130" Command="{Binding ExitEditorModeCommand}" />
+                            <Button Content="Add Event" Width="120" Command="{Binding AddEditingEventCommand}" />
+                            <Button Content="Delete Selected" Width="155" Command="{Binding DeleteSelectedEditingEventCommand}" />
+                            <TextBlock Margin="8,11,0,0" Text="Repeat" Foreground="{DynamicResource MutedText}" />
+                            <TextBox Width="64" Margin="8,0,0,0" Text="{Binding RepeatCount, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Content="Repeat Selected" Width="160" Command="{Binding RepeatSelectedEventCommand}" />
+                            <Button Content="Apply Changes" Width="145" Command="{Binding ApplyEditingChangesCommand}" />
+                            <Border Margin="6,0,0,0" Padding="14,8" Background="{DynamicResource SuccessBg}" BorderBrush="{DynamicResource SuccessBorder}" BorderThickness="1" CornerRadius="10">
+                                <TextBlock Text="{Binding IsEditorMode, StringFormat=Editor: {0}}" FontWeight="SemiBold" />
+                            </Border>
+                        </WrapPanel>
+
+                        <DataGrid Grid.Row="1"
+                                  ItemsSource="{Binding EditingEvents}"
+                                  SelectedItem="{Binding SelectedEditingEvent, Mode=TwoWay}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="#" Binding="{Binding Order}" IsReadOnly="True" Width="90" />
+                                <DataGridTextColumn Header="X" Binding="{Binding X, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160" />
+                                <DataGridTextColumn Header="Y" Binding="{Binding Y, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="160" />
+                                <DataGridTextColumn Header="Delay After (ms)" Binding="{Binding DelayAfterMs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </TabItem>
+
+            <TabItem Header="Playback &amp; Hotkeys">
+                <Border Margin="0" Padding="16" Background="{DynamicResource PanelBg}" CornerRadius="12" BorderBrush="{DynamicResource PanelBorder}" BorderThickness="1">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2.2*" />
+                            <ColumnDefinition Width="3*" />
+                        </Grid.ColumnDefinitions>
+
+                        <Grid Grid.Column="0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+
+                            <WrapPanel Margin="0,0,0,12">
+                                <Button Content="Load Saved" Width="130" Command="{Binding LoadSavedMacrosCommand}" />
+                                <Button Content="Import" Width="100" Command="{Binding ImportMacroCommand}" />
+                                <Border Margin="6,0,0,0" Padding="14,8" Background="{DynamicResource WarnBg}" BorderBrush="{DynamicResource WarnBorder}" BorderThickness="1" CornerRadius="10">
+                                    <TextBlock Text="{Binding IsPlaying, StringFormat=Playing: {0}}" Foreground="{DynamicResource WarnText}" FontWeight="SemiBold" />
+                                </Border>
+                            </WrapPanel>
+
+                            <ListBox Grid.Row="1"
+                                     DisplayMemberPath="Name"
+                                     ItemsSource="{Binding SavedMacros}"
+                                     SelectedItem="{Binding SelectedSavedMacro, Mode=TwoWay}" />
+                        </Grid>
+
+                        <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                            <CheckBox Content="Show mouse event animation"
+                                      Foreground="{DynamicResource PrimaryText}"
+                                      IsChecked="{Binding ShowAnimation, Mode=TwoWay}" />
+
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button Content="Save Selected" Width="140" Command="{Binding SaveSelectedMacroCommand}" />
+                                <Button Content="Delete Selected" Width="150" Command="{Binding DeleteSelectedMacroCommand}" />
+                                <Button Content="Export Selected" Width="150" Command="{Binding ExportSelectedMacroCommand}" />
+                            </WrapPanel>
+
+                            <TextBlock Margin="0,14,0,6" Text="Hotkey gesture (example: Ctrl+Alt+1)" Foreground="{DynamicResource MutedText}" />
+                            <TextBox Width="280" Text="{Binding HotkeyGestureInput, UpdateSourceTrigger=PropertyChanged}" />
+
+                            <TextBlock Margin="0,14,0,6" Text="Hotkey mode" Foreground="{DynamicResource MutedText}" />
+                            <ComboBox Width="280"
+                                      Foreground="#13233F"
+                                      Background="#FFFFFF"
+                                      BorderBrush="#9FB7DA"
+                                      ItemsSource="{Binding PlayModes}"
+                                      SelectedItem="{Binding SelectedHotkeyMode, Mode=TwoWay}">
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem">
+                                        <Setter Property="Foreground" Value="#13233F" />
+                                        <Setter Property="Background" Value="#FFFFFF" />
+                                        <Setter Property="FontWeight" Value="SemiBold" />
+                                        <Style.Triggers>
+                                            <Trigger Property="IsHighlighted" Value="True">
+                                                <Setter Property="Background" Value="#DCE8F8" />
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter Property="Background" Value="#C0D6F4" />
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                            </ComboBox>
+
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button Content="Register Hotkey" Width="160" Command="{Binding RegisterSelectedHotkeyCommand}" />
+                                <Button Content="Unregister Hotkey" Width="180" Command="{Binding UnregisterSelectedHotkeyCommand}" />
+                            </WrapPanel>
+
+                            <WrapPanel Margin="0,14,0,0">
+                                <Button Content="Play Once" Width="120" Background="#20895F" BorderBrush="#3BB487" Command="{Binding PlaySelectedOnceCommand}" />
+                                <Button Content="Play Loop" Width="120" Background="#2A73B8" BorderBrush="#4A90D0" Command="{Binding PlaySelectedLoopCommand}" />
+                                <Button Content="Stop" Width="100" Background="#A43B3B" BorderBrush="#C76060" Command="{Binding StopPlaybackCommand}" />
+                            </WrapPanel>
+
+                            <TextBlock Margin="0,14,0,0"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource MutedText}"
+                                       Text="Tip: press Esc at any time to emergency-stop playback." />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Padding="14,12" Background="{DynamicResource StatusBg}" BorderBrush="{DynamicResource StatusBorder}" BorderThickness="1" CornerRadius="12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding StatusText}" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource PrimaryText}" VerticalAlignment="Center" />
+                <CheckBox x:Name="ThemeToggle"
+                          Grid.Column="1"
+                          Margin="14,0,0,0"
+                          VerticalAlignment="Center"
+                          Content="Dark Theme"
+                          FontWeight="SemiBold"
+                          IsChecked="True"
+                          Checked="ThemeToggle_OnChecked"
+                          Unchecked="ThemeToggle_OnUnchecked" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
+
+
+
+
+
+
+
+
+
+
+
+
