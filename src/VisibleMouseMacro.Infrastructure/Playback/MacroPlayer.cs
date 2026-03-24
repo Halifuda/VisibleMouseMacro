@@ -36,8 +36,29 @@ public sealed class MacroPlayer : IMacroPlayer
                     _internalCts.Token.ThrowIfCancellationRequested();
 
                     SetCursorPos(item.X, item.Y);
-                    mouse_event(MOUSEEVENTF_LEFTDOWN, 0, 0, 0, UIntPtr.Zero);
-                    mouse_event(MOUSEEVENTF_LEFTUP, 0, 0, 0, UIntPtr.Zero);
+                    
+                    // 使用SendInput API替代mouse_event
+                    INPUT[] inputs = new INPUT[2];
+                    inputs[0].type = INPUT_MOUSE;
+                    inputs[0].mi.dx = 0;
+                    inputs[0].mi.dy = 0;
+                    inputs[0].mi.mouseData = 0;
+                    inputs[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+                    inputs[0].mi.time = 0;
+                    inputs[0].mi.dwExtraInfo = UIntPtr.Zero;
+
+                    inputs[1].type = INPUT_MOUSE;
+                    inputs[1].mi.dx = 0;
+                    inputs[1].mi.dy = 0;
+                    inputs[1].mi.mouseData = 0;
+                    inputs[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+                    inputs[1].mi.time = 0;
+                    inputs[1].mi.dwExtraInfo = UIntPtr.Zero;
+
+                    SendInput(2, inputs, Marshal.SizeOf(typeof(INPUT)));
+                    
+                    // 添加一个小延迟，确保按下和释放事件被正确处理
+                    await Task.Delay(50, _internalCts.Token);
 
                     EventPlayed?.Invoke(item);
 
@@ -60,12 +81,31 @@ public sealed class MacroPlayer : IMacroPlayer
         _internalCts?.Cancel();
     }
 
+    private const int INPUT_MOUSE = 0;
     private const uint MOUSEEVENTF_LEFTDOWN = 0x0002;
     private const uint MOUSEEVENTF_LEFTUP = 0x0004;
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct INPUT
+    {
+        public int type;
+        public MOUSEINPUT mi;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MOUSEINPUT
+    {
+        public int dx;
+        public int dy;
+        public int mouseData;
+        public uint dwFlags;
+        public int time;
+        public UIntPtr dwExtraInfo;
+    }
 
     [DllImport("user32.dll")]
     private static extern bool SetCursorPos(int x, int y);
 
-    [DllImport("user32.dll")]
-    private static extern void mouse_event(uint dwFlags, uint dx, uint dy, uint dwData, UIntPtr dwExtraInfo);
+    [DllImport("user32.dll", SetLastError = true)]
+    private static extern uint SendInput(uint nInputs, INPUT[] pInputs, int cbSize);
 }
